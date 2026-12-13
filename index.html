@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElevenLabs Cost Calculator &amp; Voiceover Script Pacer (2026)</title>
+<meta name="description" content="Free ElevenLabs cost calculator. Paste a voiceover script to get its read time, the credits it burns, and the cheapest ElevenLabs plan for your monthly video output. 2026 pricing.">
+<link rel="canonical" href="https://moonjun-hyeok.github.io/scriptpacer/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b0e14">
+<meta name="author" content="ScriptPacer">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScriptPacer">
+<meta property="og:title" content="ElevenLabs Cost Calculator &amp; Voiceover Script Pacer">
+<meta property="og:description" content="Paste your script: get read time, credits, cost per video and the cheapest ElevenLabs plan. Free, no sign-up.">
+<meta property="og:url" content="https://moonjun-hyeok.github.io/scriptpacer/">
+<meta property="og:image" content="https://moonjun-hyeok.github.io/scriptpacer/og-image.png">
+<meta property="og:image:alt" content="ScriptPacer — voiceover timing and ElevenLabs cost calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ElevenLabs Cost Calculator &amp; Voiceover Script Pacer">
+<meta name="twitter:description" content="Read time, credits, cost per video and the cheapest plan — calculated from your own script.">
+<meta name="twitter:image" content="https://moonjun-hyeok.github.io/scriptpacer/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cg fill='none' stroke='white' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M14 32h4'/%3E%3Cpath d='M24 22v20'/%3E%3Cpath d='M32 14v36'/%3E%3Cpath d='M40 24v16'/%3E%3Cpath d='M48 30v4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ScriptPacer — Voiceover Script Pacer & ElevenLabs Cost Calculator",
+      "url": "https://moonjun-hyeok.github.io/scriptpacer/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Estimate voiceover read time, ElevenLabs credits and the cheapest plan for your monthly video output from your own script.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Character, word and read-time counting",
+        "ElevenLabs credit and cost estimation",
+        "Plan recommendation by monthly output",
+        "Pause and break tag helper"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does ElevenLabs cost per 1,000 characters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On ElevenAPI, text to speech is $0.08 per 1,000 characters on Eleven v4, Eleven v3 and Multilingual v2, and $0.04 per 1,000 characters on Eleven v4 Turbo, v3 Conversational, Flash and Turbo models. On a subscription you spend credits instead: the web app charges 1 credit per character, which works out to roughly $0.14–$0.20 per 1,000 characters on the paid plans."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many credits does a 1,000-word script use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1,000 English words is about 6,000 characters including spaces, so roughly 6,000 credits in the web app. Through the API the same script uses about 3,000 credits on Flash v2.5, Turbo v2.5 or Eleven v4 Turbo, which bill half a credit per character."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to read 1,000 words out loud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a normal narration pace of 150 words per minute, 1,000 words take about 6 minutes 40 seconds. Slow (120 wpm) takes 8:20 and fast (180 wpm) takes about 5:33. YouTube creators average 140–160 wpm; documentary narration sits nearer 130."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many characters is a 10-minute video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 150 wpm a 10-minute narration is about 1,500 words, or roughly 9,000 characters including spaces. On the standard models that is 9,000 credits; through the API on a Flash or Turbo model it is 4,500 credits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which plan do I need for four 10-minute videos a month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four videos × ~9,000 characters = ~36,000 characters a month, so about 36,000 credits in the web app. That is above Starter (30,000) and inside Creator (121,000 credits, $22/mo), which leaves plenty of room for retakes, music and dubbing. Through the API on Flash v2.5 the same month is 18,000 credits, which fits Starter ($6)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do spaces and pause tags count as credits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every character sent to the model is billed, including spaces, punctuation and tags such as a break tag. That is why the calculator's headline number includes spaces, and the count without spaces is shown only for writing purposes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do unused credits roll over?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On paid plans, unused credits roll over for up to two months, up to twice your monthly quota, with the balance capped at three times the quota. Free does not roll over, and rollover ends if you downgrade or cancel. Pay-as-you-go top-ups are separate and expire 12 months after purchase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every account starts on Free with 10,000 credits a month, which is about 11 minutes of finished narration on a standard model. Starter has a $1 first month and Creator an $11 first month, each usable once. The free tier has usage restrictions, so check the current terms before publishing commercial or client work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator include music, dubbing or sound effects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — it models text to speech only. Dubbing, music, sound effects and speech to text draw on the same credit pool at their own rates (for example, dubbing is billed per minute per language), so add those separately if your project uses them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is the read-time estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is arithmetic, not a promise: words ÷ pace. Voices differ — some read a script 10–15% faster than the nominal setting — and pauses add time that a raw character count does not capture. Use it to plan, then check the first generation against the estimate."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="ScriptPacer home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="url(#g1)"></rect>
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+          <path d="M14 32h4"/><path d="M24 22v20"/><path d="M32 14v36"/><path d="M40 24v16"/><path d="M48 30v4"/>
+        </g>
+      </svg>
+      <span class="brand-name">ScriptPacer</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#tool">Calculator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#models">Models</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small btn-primary header-cta" href="#tool">Open calculator</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="dot"></span> Free tool · No sign-up · Runs in your browser</p>
+      <h1>Voiceover Script Pacer &amp; ElevenLabs Cost Calculator</h1>
+      <p class="lede">Paste a script to get its read time, the credits it will burn, and the cheapest ElevenLabs plan for your monthly video output — computed from your own words, not a guess.</p>
+      <ul class="trust">
+        <li>Character &amp; word counts, read time at your pace</li>
+        <li>Credits for the web app or the API, per model</li>
+        <li>Plan recommendation with cost per video</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-wrap" id="tool" aria-labelledby="tool-title">
+    <div class="wrap">
+      <h2 id="tool-title" class="sr-only">ElevenLabs cost calculator</h2>
+
+      <noscript>
+        <p class="noscript">This calculator needs JavaScript — it runs entirely in your browser and nothing is uploaded. The pricing tables and guides below still work without it.</p>
+      </noscript>
+
+      <div class="tool-grid">
+        <!-- Script -->
+        <div class="card editor-card">
+          <div class="card-head">
+            <h3><span class="step">1</span> Your script</h3>
+            <div class="chips" id="samples">
+              <button type="button" class="chip" data-sample="short">30s short</button>
+              <button type="button" class="chip" data-sample="youtube">YouTube intro</button>
+              <button type="button" class="chip" data-sample="audiobook">Audiobook page</button>
+              <button type="button" class="chip chip-ghost" id="clear-btn">Clear</button>
+            </div>
+          </div>
+
+          <label class="sr-only" for="script">Voiceover script</label>
+          <textarea id="script" rows="12" spellcheck="true" placeholder="Paste your voiceover script here…&#10;&#10;Tip: keep one sentence per line — it makes pacing and pause placement easier to judge."></textarea>
+
+          <div class="editor-foot">
+            <div class="counts" aria-live="polite">
+              <span><strong id="badge-chars">0</strong> characters</span>
+              <span class="muted">(<span id="badge-chars-nospace">0</span> without spaces)</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span><strong id="badge-words">0</strong> words</span>
+            </div>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-small" id="copy-script">Copy script</button>
+            </div>
+          </div>
+
+          <div class="pause-helper">
+            <div class="pause-row">
+              <span class="pause-label" id="pause-label">Pause</span>
+              <input type="range" id="pause-secs" min="0.5" max="3" step="0.1" value="1" aria-labelledby="pause-label">
+              <output id="pause-out" for="pause-secs">1.0 s</output>
+              <button type="button" class="btn btn-small" id="insert-pause">Insert</button>
+              <button type="button" class="btn btn-small btn-quiet" id="copy-pause">Copy tag</button>
+            </div>
+            <p class="hint" id="pause-hint">Break tags work on Multilingual v2, Flash v2.5 and Turbo v2.5 — up to 3 seconds.</p>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="card settings-card">
+          <div class="card-head">
+            <h3><span class="step">2</span> Model &amp; pace</h3>
+          </div>
+
+          <div class="field">
+            <label for="model">Text-to-speech model</label>
+            <select id="model"></select>
+            <p class="hint" id="model-hint">—</p>
+          </div>
+
+          <div class="field">
+            <span class="label" id="mode-label">Where you generate</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="mode-label">
+              <label><input type="radio" name="mode" value="web" checked><span>Web app</span></label>
+              <label><input type="radio" name="mode" value="api"><span>API</span></label>
+            </div>
+            <p class="hint" id="mode-hint">In the web app every model costs 1 credit per character.</p>
+          </div>
+
+          <div class="field">
+            <label for="wpm">Speaking pace — <output id="wpm-out" for="wpm">150</output> words/min</label>
+            <input type="range" id="wpm" min="100" max="200" step="5" value="150">
+            <div class="presets" role="group" aria-label="Pace presets">
+              <button type="button" data-wpm="120">Slow · 120</button>
+              <button type="button" data-wpm="150" class="active">Normal · 150</button>
+              <button type="button" data-wpm="180">Fast · 180</button>
+            </div>
+          </div>
+
+          <div class="field monthly">
+            <span class="label">Monthly output</span>
+            <div class="inline">
+              <label for="videos">Videos / month</label>
+              <input id="videos" type="number" min="1" max="500" step="1" value="4" inputmode="numeric">
+            </div>
+            <div class="inline">
+              <label for="len-mode">Average length</label>
+              <select id="len-mode">
+                <option value="script">This script</option>
+                <option value="custom">Custom minutes</option>
+              </select>
+              <input id="custom-min" type="number" min="0.5" max="600" step="0.5" value="10" inputmode="decimal" hidden aria-label="Average minutes per video">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="results" id="results">
+        <div class="stats" id="stats">
+          <div class="stat">
+            <span class="stat-label">Characters (billed)</span>
+            <strong class="stat-value" id="stat-chars">0</strong>
+            <span class="stat-sub" id="stat-chars-sub">0 without spaces</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Words</span>
+            <strong class="stat-value" id="stat-words">0</strong>
+            <span class="stat-sub">whitespace-separated</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Read time</span>
+            <strong class="stat-value" id="stat-time">0:00</strong>
+            <span class="stat-sub" id="stat-time-sub">at 150 wpm</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Credits this script</span>
+            <strong class="stat-value" id="stat-credits">0</strong>
+            <span class="stat-sub" id="stat-credits-sub">1 credit / character</span>
+          </div>
+        </div>
+
+        <div class="card rec-card" id="rec-card">
+          <div class="rec-top">
+            <div>
+              <p class="rec-eyebrow">Recommended plan <span class="rec-meta" id="rec-volume">4 videos / month</span></p>
+              <p class="rec-plan"><span id="rec-name">Free</span> <span class="rec-price"><span id="rec-price">$0</span><span class="per">/mo</span></span></p>
+              <p class="rec-line" id="rec-line">—</p>
+            </div>
+            <div class="rec-meter" aria-hidden="true">
+              <div class="meter-track"><div class="meter-fill" id="meter-fill" style="width:0%"></div></div>
+              <span class="meter-caption" id="meter-caption">0% of credits used</span>
+            </div>
+          </div>
+
+          <dl class="rec-facts">
+            <div><dt>Monthly characters</dt><dd id="fact-chars">0</dd></div>
+            <div><dt>Monthly credits</dt><dd id="fact-credits">0</dd></div>
+            <div><dt>Cost per video</dt><dd id="fact-cost-video">$0</dd></div>
+            <div><dt>Credits per video</dt><dd id="fact-credits-video">0</dd></div>
+            <div><dt>Cost per 1,000 characters</dt><dd id="fact-cost-1k">$0</dd></div>
+            <div><dt>Billed yearly</dt><dd id="fact-annual">$0/mo</dd></div>
+          </dl>
+
+          <p class="rec-note" id="rec-note"></p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary btn-cta" id="affiliate-cta" href="https://elevenlabs.io/" rel="sponsored nofollow noopener" target="_blank">
+              <span id="cta-label">Try ElevenLabs free</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </a>
+            <span class="cta-side" id="cta-side">10,000 free credits / month · no card</span>
+          </div>
+          <p class="disclosure">Affiliate disclosure: ScriptPacer is an independent tool. If you subscribe through this link we may earn a commission at no extra cost to you. It does not change the numbers above.</p>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-head">
+            <h3>Plan comparison for your volume</h3>
+            <p class="hint">Monthly prices in USD, before tax, verified 13 Dec 2026.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="plan-table" id="plan-table">
+              <caption class="sr-only">ElevenLabs plans compared against your monthly credit need</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Plan</th>
+                  <th scope="col" class="num">Monthly</th>
+                  <th scope="col" class="num">Credits / month</th>
+                  <th scope="col" class="num">Cost per 1k characters</th>
+                  <th scope="col">Your usage</th>
+                  <th scope="col" class="num">Yearly (2 months free)</th>
+                </tr>
+              </thead>
+              <tbody id="plan-body"></tbody>
+            </table>
+          </div>
+          <p class="table-foot">Cost per 1,000 characters = plan price ÷ its credits × your model's credit rate (1 per character in the web app, 0.5 on Flash, Turbo and v4 Turbo through the API). Enterprise is custom-priced with SSO, SLAs and volume credits. Credits are shared across text to speech, dubbing, music and other products in the same workspace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2>How the estimate works</h2>
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Count what the model is billed for</h3>
+          <p>ElevenLabs charges per character, and spaces, punctuation and tags all count. The calculator counts every character in your script, then converts words to minutes at your chosen pace.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Apply the right credit rate</h3>
+          <p>In the web app a character costs 1 credit on every model. Through the API, Eleven v4, v3 and Multilingual v2 stay at 1 credit, while v4 Turbo, v3 Conversational, Flash and Turbo classes cost 0.5 credits per character.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Fit the plan to your month</h3>
+          <p>Monthly characters = characters per video × videos per month. The cheapest plan whose allowance covers that total wins, and the table shows how much headroom (or shortfall) is left on every tier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="pricing">
+    <div class="wrap">
+      <h2>ElevenLabs pricing at a glance (2026)</h2>
+      <p class="section-lede">ElevenCreative subscription tiers, monthly billing in USD before tax, as published on elevenlabs.io/pricing. Annual billing gives two months free.</p>
+      <div class="table-scroll card">
+        <table class="plan-table static">
+          <thead>
+            <tr>
+              <th scope="col">Plan</th>
+              <th scope="col" class="num">Monthly</th>
+              <th scope="col" class="num">Credits / month</th>
+              <th scope="col" class="num">Yearly</th>
+              <th scope="col" class="num">Effective $ / 1k credits</th>
+              <th scope="col">Good for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Free</th><td class="num">$0</td><td class="num">10,000</td><td class="num">—</td><td class="num">—</td><td>Testing voices, one short video</td></tr>
+            <tr><th scope="row">Starter</th><td class="num">$6 <span class="muted">($1 first month)</span></td><td class="num">30,000</td><td class="num">$60</td><td class="num">$0.20 → $0.17</td><td>First paid tier, commercial license</td></tr>
+            <tr class="highlight"><th scope="row">Creator</th><td class="num">$22 <span class="muted">($11 first month)</span></td><td class="num">121,000</td><td class="num">$220</td><td class="num">$0.18 → $0.15</td><td>Weekly uploads, professional voice cloning</td></tr>
+            <tr><th scope="row">Pro</th><td class="num">$99</td><td class="num">600,000</td><td class="num">$990</td><td class="num">$0.17 → $0.14</td><td>Daily output, 44.1 kHz PCM via API</td></tr>
+            <tr><th scope="row">Scale</th><td class="num">$299</td><td class="num">1,800,000</td><td class="num">$2,990</td><td class="num">$0.17 → $0.14</td><td>Small teams, 3 workspace seats</td></tr>
+            <tr><th scope="row">Business</th><td class="num">$990</td><td class="num">6,000,000</td><td class="num">$9,900</td><td class="num">$0.17 → $0.14</td><td>Agencies, 10 seats, 10 pro voice clones</td></tr>
+            <tr><th scope="row">Enterprise</th><td class="num">Custom</td><td class="num">Custom</td><td class="num">Custom</td><td class="num">Negotiated</td><td>SSO, SLA, HIPAA BAA, volume pricing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Effective price per 1,000 credits = plan price ÷ monthly credits (annual figure after the two free months). Because a video needs roughly 900 characters per minute of narration at 150 wpm, 1,000 credits is about one to two minutes of finished audio on the standard models.</p>
+    </div>
+  </section>
+
+  <section class="section" id="models">
+    <div class="wrap">
+      <h2>Credits per character by model</h2>
+      <p class="section-lede">The same script can cost half as much on a Turbo or Flash model through the API. In the web app, every model is 1 credit per character.</p>
+      <div class="table-scroll card">
+        <table class="plan-table static">
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="num">Credits / character (web)</th>
+              <th scope="col" class="num">Credits / character (API)</th>
+              <th scope="col" class="num">API price / 1k chars</th>
+              <th scope="col" class="num">Max request</th>
+              <th scope="col">Languages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Eleven v4</th><td class="num">1</td><td class="num">1</td><td class="num">$0.08</td><td class="num">10,000</td><td class="num">90+</td></tr>
+            <tr><th scope="row">Eleven v4 Turbo</th><td class="num">1</td><td class="num">0.5</td><td class="num">$0.04</td><td class="num">—</td><td class="num">90+</td></tr>
+            <tr><th scope="row">Eleven v3</th><td class="num">1</td><td class="num">1</td><td class="num">$0.08</td><td class="num">5,000</td><td class="num">70+</td></tr>
+            <tr><th scope="row">Multilingual v2</th><td class="num">1</td><td class="num">1</td><td class="num">$0.08</td><td class="num">10,000</td><td class="num">29</td></tr>
+            <tr><th scope="row">Flash v2.5</th><td class="num">1</td><td class="num">0.5</td><td class="num">$0.04</td><td class="num">40,000</td><td class="num">32</td></tr>
+            <tr><th scope="row">Turbo v2.5</th><td class="num">1</td><td class="num">0.5</td><td class="num">$0.04</td><td class="num">40,000</td><td class="num">32</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Source: elevenlabs.io/pricing and elevenlabs.io/pricing/api, checked 13 December 2026. Maximum request sizes are per generation through the API; the web app caps a single generation at 10,000 characters on Eleven v4 and 5,000 on other models.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="pauses">
+    <div class="wrap two-col">
+      <div>
+        <h2>Pauses that actually work</h2>
+        <p>Commas and ellipses bend the rhythm, but they are not reliable. A break tag gives the model an exact pause, and it is billed like any other character.</p>
+        <div class="code-card">
+          <p class="code-label">Multilingual v2 · Flash v2.5 · Turbo v2.5</p>
+          <pre><code>Give me one second. &lt;break time="1.5s" /&gt; Yes, that works.</code></pre>
+        </div>
+        <div class="code-card">
+          <p class="code-label">Eleven v3 · Eleven v4 (no SSML)</p>
+          <pre><code>Give me one second. [pause] Yes, that works.</code></pre>
+        </div>
+      </div>
+      <div>
+        <h3>Rules of thumb</h3>
+        <ul class="rules">
+          <li><strong>3 seconds max.</strong> Pauses longer than that are ignored; write a sentence that fills the gap instead.</li>
+          <li><strong>Don't stack them.</strong> Several break tags in one paragraph can speed speech up or add artefacts — one at each natural boundary is enough.</li>
+          <li><strong>v3 and v4 ignore SSML.</strong> Use <code>[pause]</code>, <code>[short pause]</code> or <code>[long pause]</code>, or restructure the sentence.</li>
+          <li><strong>Budget for it.</strong> A tag is about 20 characters, so a 40-pause script adds roughly 800 credits.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <h2>Frequently asked questions</h2>
+
+      <details>
+        <summary>How much does ElevenLabs cost per 1,000 characters?</summary>
+        <p>On ElevenAPI, text to speech is <strong>$0.08 per 1,000 characters</strong> on Eleven v4, Eleven v3 and Multilingual v2, and <strong>$0.04 per 1,000 characters</strong> on Eleven v4 Turbo, v3 Conversational, Flash and Turbo models. On a subscription you spend credits instead: the web app charges 1 credit per character, which works out to roughly <strong>$0.14–$0.20 per 1,000 characters</strong> on the paid plans.</p>
+      </details>
+
+      <details>
+        <summary>How many credits does a 1,000-word script use?</summary>
+        <p>1,000 English words is about 6,000 characters including spaces, so roughly <strong>6,000 credits</strong> in the web app. Through the API the same script uses about <strong>3,000 credits</strong> on Flash v2.5, Turbo v2.5 or Eleven v4 Turbo, which bill half a credit per character.</p>
+      </details>
+
+      <details>
+        <summary>How long does it take to read 1,000 words out loud?</summary>
+        <p>At a normal narration pace of <strong>150 words per minute</strong>, 1,000 words take about <strong>6 minutes 40 seconds</strong>. Slow (120 wpm) takes 8:20 and fast (180 wpm) takes about 5:33. YouTube creators average 140–160 wpm; documentary narration sits nearer 130.</p>
+      </details>
+
+      <details>
+        <summary>How many characters is a 10-minute video?</summary>
+        <p>At 150 wpm a 10-minute narration is about 1,500 words, or <strong>roughly 9,000 characters</strong> including spaces. On the standard models that is 9,000 credits; through the API on a Flash or Turbo model it is 4,500 credits.</p>
+      </details>
+
+      <details>
+        <summary>Which plan do I need for four 10-minute videos a month?</summary>
+        <p>Four videos × ~9,000 characters = ~36,000 characters a month, so about 36,000 credits in the web app. That is above Starter (30,000) and inside <strong>Creator (121,000 credits, $22/mo)</strong>, which leaves plenty of room for retakes, music and dubbing. Through the API on Flash v2.5 the same month is 18,000 credits, which fits Starter ($6).</p>
+      </details>
+
+      <details>
+        <summary>Do spaces and pause tags count as credits?</summary>
+        <p>Yes. Every character sent to the model is billed, including spaces, punctuation and tags such as a break tag. That is why the calculator's headline number includes spaces, and the count without spaces is shown only for writing purposes.</p>
+      </details>
+
+      <details>
+        <summary>Do unused credits roll over?</summary>
+        <p>On paid plans, unused credits roll over for up to two months, up to twice your monthly quota, with the balance capped at three times the quota. Free does not roll over, and rollover ends if you downgrade or cancel. Pay-as-you-go top-ups are separate and expire 12 months after purchase.</p>
+      </details>
+
+      <details>
+        <summary>Is there a free trial?</summary>
+        <p>Every account starts on Free with 10,000 credits a month, which is about 11 minutes of finished narration on a standard model. Starter has a $1 first month and Creator an $11 first month, each usable once. The free tier has usage restrictions, so check the current terms before publishing commercial or client work.</p>
+      </details>
+
+      <details>
+        <summary>Does this calculator include music, dubbing or sound effects?</summary>
+        <p>No — it models text to speech only. Dubbing, music, sound effects and speech to text draw on the same credit pool at their own rates (for example, dubbing is billed per minute per language), so add those separately if your project uses them.</p>
+      </details>
+
+      <details>
+        <summary>How accurate is the read-time estimate?</summary>
+        <p>It is arithmetic, not a promise: words ÷ pace. Voices differ — some read a script 10–15% faster than the nominal setting — and pauses add time that a raw character count does not capture. Use it to plan, then check the first generation against the estimate.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="wrap cta-band-inner">
+      <div>
+        <h2>Know the cost before you hit generate</h2>
+        <p>Paste a script, pick a model, and see the exact credits and plan you need — then compare against the free tier before paying for anything.</p>
+      </div>
+      <a class="btn btn-primary" href="#tool">Back to the calculator</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand brand-footer" href="/">
+        <span class="brand-name">ScriptPacer</span>
+      </a>
+      <p class="footer-note">Independent voiceover timing and text-to-speech cost tools. Not operated by ElevenLabs.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#tool">Calculator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#models">Models</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://elevenlabs.io/pricing" rel="noopener" target="_blank">ElevenLabs pricing ↗</a>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <p>Prices and credit rules were checked against elevenlabs.io on 13 December 2026 and can change. Some links to ElevenLabs are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you. ElevenLabs is a trademark of Eleven Labs Inc.</p>
+    <p>© 2026 ScriptPacer</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
