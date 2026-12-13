@@ -1,5 +1,7 @@
 # ScriptPacer — ElevenLabs 요금 계산기 + 보이스오버 대본 페이서
 
+**배포 주소 (GitHub Pages):** https://moonjun-hyeok.github.io/scriptpacer/
+
 영문 SEO용 정적 웹툴 완성본입니다. 서버·빌드 도구 없이 `index.html` 하나로 동작하고, GitHub Pages·Vercel·Cloudflare Pages에 그대로 올릴 수 있습니다(비용 0원).
 
 - 페이지: `index.html`
@@ -32,7 +34,7 @@ var AFFILIATE_URL = 'https://elevenlabs.io/'; // ← PartnerStack 링크로 교�
 
 PartnerStack 대시보드 → ElevenLabs 프로그램 → Links 에서 링크를 복사합니다(커스텀 링크 최대 100개). 이 상수만 바꾸면 결과 카드 CTA 버튼에 즉시 적용됩니다.
 
-2. **도메인** — `https://scriptpacer.app` 를 실제 도메인으로 바꿉니다.
+2. **도메인** — `https://scriptpacer.app` 를 실제 도메인으로 바꿉니다. 현재 배포본은 이미 GitHub Pages 주소(`https://moonjun-hyeok.github.io/scriptpacer/`)로 바꿔 두었습니다.
    - `index.html`: `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` (4곳)
    - `sitemap.xml`: `<loc>`
    - `robots.txt`: `Sitemap:` 줄
