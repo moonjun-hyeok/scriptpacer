@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var AFFILIATE_URL = 'https://elevenlabs.io/'; // ← put your affiliate / PartnerStack link here
+  var AFFILIATE_URL = 'https://try.elevenlabs.io/35iqrg26cdrz'; // ElevenLabs PartnerStack referral link (issued 2026-12-13)
 
   var Calc = window.SPCalc;
 
