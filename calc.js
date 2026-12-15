@@ -1,6 +1,8 @@
 /*!
  * ScriptPacer — pure calculation core
  * Pricing verified 2026-12-13 against elevenlabs.io/pricing and elevenlabs.io/pricing/api
+ * (plan prices, credits and yearly prices re-read on elevenlabs.io/pricing on 2026-12-15: unchanged).
+ * No DOM, no network, no storage — every function here is pure and unit-tested (tests/scriptpacer.test.js).
  * No dependencies. Works in the browser (window.SPCalc) and in Node (module.exports).
  */
 (function (root, factory) {
@@ -70,47 +72,92 @@
 
   /** Average characters per word (incl. the following space) for English narration. */
   var DEFAULT_CHARS_PER_WORD = 6;
+  /** Speaking-pace bounds the calculator accepts (same bounds as AvatarPacer). */
+  var WPM_MIN = 60, WPM_MAX = 300, WPM_DEFAULT = 150;
+  /**
+   * Korean / Japanese / Chinese have no spaces between words, so their read time is counted
+   * per character. 300 characters per minute is the same editable default AvatarPacer uses.
+   */
+  var CJK_CPM = 300;
+  // Hiragana/Katakana, CJK Ext A, CJK Unified, Hangul Jamo, Hangul compatibility Jamo, Hangul syllables, CJK compatibility
+  var CJK = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF\uF900-\uFAFF]/g;
+  // <break time="1.5s" /> (SSML) and [pause]-style audio tags: billed as characters, not spoken as words.
+  var BREAK_TAG = /<break\s+time\s*=\s*["']?\s*(\d+(?:\.\d+)?)\s*(ms|s)?\s*["']?\s*\/?>/gi;
+  var AUDIO_TAG = /\[[^\[\]\n]{1,40}\]/g;
 
   function toCodePoints(text) {
     return Array.from(String(text == null ? '' : text));
   }
 
+  /** Clamp a pace to the supported range; anything not a positive number falls back to 150. */
+  function sanitizeWpm(wpm) {
+    var n = Number(wpm);
+    if (!isFinite(n) || n <= 0) return WPM_DEFAULT;
+    return Math.min(WPM_MAX, Math.max(WPM_MIN, n));
+  }
+
   /**
    * Count what the model will be billed for.
    * ElevenLabs bills every character in the text, spaces and tags included.
+   * words  = spoken Latin-script words (tags excluded); cjk = spoken CJK characters;
+   * pauseSeconds = total of <break time> tags (each capped at 3 s, the documented maximum).
    */
   function countScript(text) {
     var str = String(text == null ? '' : text);
     var points = toCodePoints(str);
     var chars = points.length;
     var whitespace = points.filter(function (ch) { return /\s/.test(ch); }).length;
-    var trimmed = str.trim();
-    var words = trimmed ? trimmed.split(/\s+/).length : 0;
+    var pauseSeconds = 0;
+    var spoken = str.replace(BREAK_TAG, function (m, val, unit) {
+      var sec = parseFloat(val) / (unit && unit.toLowerCase() === 'ms' ? 1000 : 1);
+      pauseSeconds += Math.min(3, isFinite(sec) ? sec : 0);
+      return ' ';
+    }).replace(AUDIO_TAG, ' ');
+    var cjkMatch = spoken.match(CJK);
+    var cjk = cjkMatch ? cjkMatch.length : 0;
+    var latin = spoken.replace(CJK, ' ').trim();
+    var words = latin ? latin.split(/\s+/).filter(function (t) { return /[\p{L}\p{N}]/u.test(t); }).length : 0;
     return {
       chars: chars,
       charsNoSpaces: chars - whitespace,
       words: words,
+      cjk: cjk,
+      pauseSeconds: Math.round(pauseSeconds * 1000) / 1000,
       lines: str ? str.split(/\n/).length : 0
     };
   }
 
   /** Seconds of speech for a word count at a given words-per-minute pace. */
   function durationSeconds(words, wpm) {
-    if (!words || !wpm) return 0;
+    words = Number(words); wpm = Number(wpm);
+    if (!isFinite(words) || !isFinite(wpm) || words <= 0 || wpm <= 0) return 0;
     return (words / wpm) * 60;
+  }
+
+  /** Inverse of durationSeconds: words that fit in a number of seconds. */
+  function wordsForSeconds(seconds, wpm) {
+    seconds = Number(seconds); wpm = Number(wpm);
+    if (!isFinite(seconds) || !isFinite(wpm) || seconds <= 0 || wpm <= 0) return 0;
+    return Math.round((seconds / 60) * wpm);
+  }
+
+  /** Read time of a counted script: words at wpm + CJK characters at CJK_CPM + break-tag pauses. */
+  function readSeconds(counts, wpm) {
+    var c = counts || {};
+    return durationSeconds(c.words, wpm) + durationSeconds(c.cjk, CJK_CPM) + Math.max(0, Number(c.pauseSeconds) || 0);
   }
 
   /** Minutes of speech for a character count at a given pace. */
   function minutesFromChars(chars, wpm, charsPerWord) {
-    var cpw = charsPerWord || DEFAULT_CHARS_PER_WORD;
-    if (!chars || !wpm) return 0;
+    var cpw = charsPerWord > 0 ? charsPerWord : DEFAULT_CHARS_PER_WORD;
+    if (!(chars > 0) || !(wpm > 0)) return 0;
     return chars / (wpm * cpw);
   }
 
   /** Characters for a target audio length. */
   function charsFromMinutes(minutes, wpm, charsPerWord) {
-    var cpw = charsPerWord || DEFAULT_CHARS_PER_WORD;
-    if (!minutes || !wpm) return 0;
+    var cpw = charsPerWord > 0 ? charsPerWord : DEFAULT_CHARS_PER_WORD;
+    if (!(minutes > 0) || !(wpm > 0)) return 0;
     return Math.round(minutes * wpm * cpw);
   }
 
@@ -120,7 +167,9 @@
   }
 
   function creditsFor(chars, model, mode) {
-    return Math.ceil(chars * creditsPerChar(model, mode));
+    var n = Number(chars);
+    if (!isFinite(n) || n <= 0) return 0;
+    return Math.ceil(n * creditsPerChar(model, mode) - 1e-9);
   }
 
   function planCovers(plan, credits) {
@@ -172,7 +221,7 @@
   }
 
   function splitCount(chars, limit) {
-    if (!limit || !chars) return 1;
+    if (!(limit > 0) || !(chars > 0)) return 1;
     return Math.max(1, Math.ceil(chars / limit));
   }
 
@@ -187,13 +236,21 @@
   }
 
   function formatInt(n) {
-    return Math.round(n || 0).toLocaleString('en-US');
+    n = Number(n);
+    return Math.round(isFinite(n) ? n : 0).toLocaleString('en-US');
   }
 
   function formatUsd(n) {
+    if (n === null || n === undefined) return '—';
+    n = Number(n);
+    if (!isFinite(n)) return '—';
     if (n === 0) return '$0';
-    if (n < 1) return '$' + n.toFixed(2);
-    return '$' + n.toFixed(2).replace(/\.00$/, '');
+    var neg = n < 0 ? '-' : '';
+    n = Math.abs(n);
+    if (n < 0.01) return neg + '<$0.01';
+    if (n < 1) return neg + '$' + n.toFixed(2);
+    var parts = n.toFixed(2).replace(/\.00$/, '').split('.');
+    return neg + '$' + Number(parts[0]).toLocaleString('en-US') + (parts[1] ? '.' + parts[1] : '');
   }
 
   /**
@@ -204,24 +261,28 @@
     var o = opts || {};
     var model = getModel(o.modelId) || MODELS[0];
     var mode = o.mode === 'api' ? 'api' : 'web';
-    var wpm = Number(o.wpm) || 150;
+    var wpm = sanitizeWpm(o.wpm);
     var counts = countScript(o.text);
 
     // Chars-per-word converts between minutes and characters for the "custom length" mode.
     // Clamped so an unbroken string (CJK, no spaces) cannot produce an absurd estimate.
-    var charsPerWord = counts.words > 0 ? counts.chars / counts.words : DEFAULT_CHARS_PER_WORD;
+    var charsPerWord = counts.words > 0 && counts.cjk === 0 ? counts.chars / counts.words : DEFAULT_CHARS_PER_WORD;
     charsPerWord = Math.min(12, Math.max(2, charsPerWord));
-    var seconds = durationSeconds(counts.words, wpm);
+    var seconds = readSeconds(counts, wpm);
     var audioMinutes = seconds / 60;
 
     var credits = creditsFor(counts.chars, model, mode);
 
     var videos = Math.max(0, Number(o.videos) || 0);
+    var custom = o.lengthMode === 'custom';
     var perVideoChars;
     var perVideoMinutes;
-    if (o.lengthMode === 'custom') {
+    if (custom) {
       perVideoMinutes = Math.max(0, Number(o.customMinutes) || 0);
-      perVideoChars = charsFromMinutes(perVideoMinutes, wpm, charsPerWord);
+      // Keep the script's own characters-per-minute when it has CJK text, otherwise words × chars/word.
+      perVideoChars = counts.cjk > 0 && seconds > 0
+        ? Math.round(perVideoMinutes * counts.chars / (seconds / 60))
+        : charsFromMinutes(perVideoMinutes, wpm, charsPerWord);
     } else {
       perVideoChars = counts.chars;
       perVideoMinutes = audioMinutes;
@@ -242,6 +303,8 @@
       chars: counts.chars,
       charsNoSpaces: counts.charsNoSpaces,
       words: counts.words,
+      cjk: counts.cjk,
+      pauseSeconds: counts.pauseSeconds,
       seconds: seconds,
       audioMinutes: audioMinutes,
       charsPerWord: charsPerWord,
@@ -258,7 +321,8 @@
       shortfall: rec.shortfall,
       headroomPct: rec.headroomPct,
       enterprise: rec.enterprise,
-      costPerVideo: videos > 0 ? plan.monthly / videos : 0,
+      // null when no self-serve plan covers the volume (Enterprise is quoted per deal).
+      costPerVideo: rec.enterprise ? null : (videos > 0 ? plan.monthly / videos : 0),
       maxVideosOnPlan: creditsPerVideoRatio,
       usdPer1kChars: usdPer1kChars(plan, model, mode, false),
       usdPer1kCharsAnnual: usdPer1kChars(plan, model, mode, true),
@@ -281,8 +345,14 @@
     PLANS: PLANS,
     MODELS: MODELS,
     DEFAULT_CHARS_PER_WORD: DEFAULT_CHARS_PER_WORD,
+    CJK_CPM: CJK_CPM,
+    WPM_MIN: WPM_MIN,
+    WPM_MAX: WPM_MAX,
+    sanitizeWpm: sanitizeWpm,
     countScript: countScript,
     durationSeconds: durationSeconds,
+    wordsForSeconds: wordsForSeconds,
+    readSeconds: readSeconds,
     minutesFromChars: minutesFromChars,
     charsFromMinutes: charsFromMinutes,
     creditsPerChar: creditsPerChar,

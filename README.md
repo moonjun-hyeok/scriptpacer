@@ -6,7 +6,7 @@
 
 - 페이지: `index.html`
 - 계산 엔진: `calc.js` (요금표·모델표·플랜 추천 알고리즘)
-- 화면 연결: `app.js` (실시간 렌더, localStorage, 복사/일시정지 태그 삽입, `AFFILIATE_URL`)
+- 화면 연결: `app.js` (실시간 렌더, localStorage, 복사/일시정지 태그 삽입, CTA 설정 1곳)
 - 디자인: `styles.css`
 - 공유 이미지: `og-image.png` (1200×630)
 - SEO: `robots.txt`, `sitemap.xml`, JSON-LD(WebApplication + FAQPage 10문항), `.nojekyll`
@@ -26,13 +26,16 @@ python3 -m http.server 8000
 
 ## 배포 전에 바꿀 것
 
-1. **어필리에이트 링크** — `app.js` 10번째 줄
+1. **어필리에이트 링크** — `app.js` 맨 위 `CTA` 객체 한 곳
 
 ```js
-var AFFILIATE_URL = 'https://elevenlabs.io/'; // ← PartnerStack 링크로 교체
+var CTA = {
+  url: 'https://try.elevenlabs.io/35iqrg26cdrz', // PartnerStack 추천 링크
+  affiliate: true   // false 로 두면 공식 사이트 + "Not an affiliate link" 배지
+};
 ```
 
-PartnerStack 대시보드 → ElevenLabs 프로그램 → Links 에서 링크를 복사합니다(커스텀 링크 최대 100개). 이 상수만 바꾸면 결과 카드 CTA 버튼에 즉시 적용됩니다.
+`url`·`affiliate` 두 값이 버튼 링크, `rel`(sponsored nofollow noopener), 배지, 고지문을 모두 정합니다. `index.html`의 링크는 JavaScript가 꺼졌을 때 쓰는 정직한 기본값(공식 사이트)이므로 고치지 않습니다.
 
 2. **도메인** — `https://scriptpacer.app` 를 실제 도메인으로 바꿉니다. 현재 배포본은 이미 GitHub Pages 주소(`https://moonjun-hyeok.github.io/scriptpacer/`)로 바꿔 두었습니다.
    - `index.html`: `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` (4곳)

@@ -1,14 +1,19 @@
 /*!
- * ScriptPacer — UI wiring
+ * ScriptPacer — UI wiring. All arithmetic lives in calc.js (window.SPCalc).
  *
- * ▸ Replace AFFILIATE_URL with your own ElevenLabs PartnerStack link
- *   (PartnerStack dashboard → Links, e.g. https://try.elevenlabs.io/xxxxxxx).
- *   One line, nothing else to touch.
+ * ▸ CTA: the ONE place to change the outbound button.
+ *   url       = your ElevenLabs PartnerStack link (PartnerStack dashboard → Links).
+ *   affiliate = true  → rel "sponsored nofollow noopener", "Affiliate link" badge and disclosure.
+ *   affiliate = false → official site, rel "noopener", "Not an affiliate link" badge.
+ *   index.html carries a plain no-JavaScript fallback; do not edit the link there.
  */
 (function () {
   'use strict';
 
-  var AFFILIATE_URL = 'https://try.elevenlabs.io/35iqrg26cdrz'; // ElevenLabs PartnerStack referral link (issued 2026-12-13)
+  var CTA = {
+    url: 'https://try.elevenlabs.io/35iqrg26cdrz', // ElevenLabs PartnerStack referral link (issued 2026-12-13)
+    affiliate: true
+  };
 
   var Calc = window.SPCalc;
 
@@ -47,6 +52,10 @@
     factAnnual: document.getElementById('fact-annual'),
     recNote: document.getElementById('rec-note'),
     cta: document.getElementById('affiliate-cta'),
+    ctaBadge: document.getElementById('cta-badge'),
+    ctaDisclosure: document.getElementById('cta-disclosure'),
+    srStatus: document.getElementById('sr-status'),
+    cjkNote: document.getElementById('cjk-note'),
     ctaLabel: document.getElementById('cta-label'),
     ctaSide: document.getElementById('cta-side'),
     planBody: document.getElementById('plan-body'),
@@ -100,7 +109,7 @@
       text: el.script.value,
       modelId: el.model.value,
       mode: mode,
-      wpm: Number(el.wpm.value) || 150,
+      wpm: Calc.sanitizeWpm(el.wpm.value),
       videos: Math.max(0, Number(el.videos.value) || 0),
       lengthMode: el.lenMode.value,
       customMinutes: Math.max(0, Number(el.customMin.value) || 0)
@@ -180,14 +189,31 @@
     try { data = JSON.parse(raw); } catch (e) { return; }
     if (typeof data.script === 'string') el.script.value = data.script;
     if (data.model && Calc.getModel(data.model)) el.model.value = data.model;
-    if (data.mode) {
+    if (data.mode === 'web' || data.mode === 'api') {
       el.modeInputs.forEach(function (i) { i.checked = i.value === data.mode; });
     }
-    if (data.wpm) el.wpm.value = data.wpm;
+    if (data.wpm) el.wpm.value = Calc.sanitizeWpm(data.wpm);
     if (data.videos) el.videos.value = data.videos;
-    if (data.lenMode) el.lenMode.value = data.lenMode;
+    if (data.lenMode === 'script' || data.lenMode === 'custom') el.lenMode.value = data.lenMode;
     if (data.customMin) el.customMin.value = data.customMin;
     if (data.pauseSecs) el.pauseSecs.value = data.pauseSecs;
+  }
+
+  // ---------- CTA (driven only by the CTA object at the top) ----------
+  function applyCta() {
+    el.cta.href = CTA.url;
+    el.cta.rel = CTA.affiliate ? 'sponsored nofollow noopener' : 'noopener';
+    el.ctaBadge.textContent = CTA.affiliate ? 'Affiliate link' : 'Not an affiliate link';
+    el.ctaBadge.classList.toggle('is-aff', CTA.affiliate);
+    el.ctaDisclosure.textContent = CTA.affiliate
+      ? 'Affiliate link: if you subscribe through this button, ScriptPacer may earn a commission at no extra cost to you. It does not change the numbers above. ScriptPacer is independent and not endorsed by ElevenLabs.'
+      : 'This button goes to the official ElevenLabs site. It is not an affiliate link and ScriptPacer earns nothing from it. ScriptPacer is independent and not endorsed by ElevenLabs.';
+  }
+
+  var announceTimer = null;
+  function announce(text) {
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(function () { el.srStatus.textContent = text; }, 700);
   }
 
   // ---------- Rendering ----------
@@ -208,7 +234,12 @@
     el.statCharsSub.textContent = Calc.formatInt(est.charsNoSpaces) + ' without spaces';
     el.statWords.textContent = Calc.formatInt(est.words);
     el.statTime.textContent = Calc.formatDuration(est.seconds);
-    el.statTimeSub.textContent = 'at ' + est.wpm + ' wpm' + (est.words ? ' · ' + (est.seconds / 60).toFixed(1) + ' min' : '');
+    el.statTimeSub.textContent = 'at ' + est.wpm + ' wpm' + (est.seconds > 0 ? ' · ' + (est.seconds / 60).toFixed(1) + ' min' : '') +
+      (est.pauseSeconds ? ' · incl. ' + est.pauseSeconds + ' s of pauses' : '');
+    el.cjkNote.hidden = !est.cjk;
+    el.cjkNote.textContent = est.cjk
+      ? Calc.formatInt(est.cjk) + ' Korean, Japanese or Chinese characters are timed at ' + Calc.CJK_CPM + ' characters per minute (the same default as AvatarPacer).'
+      : '';
     el.statCredits.textContent = Calc.formatInt(est.credits);
     el.statCreditsSub.textContent = (est.creditsPerChar === 0.5 ? '0.5' : '1') + ' credit' + (est.creditsPerChar === 0.5 ? 's' : '') + ' / character';
 
@@ -229,14 +260,14 @@
       ? (est.videos + (est.videos === 1 ? ' video' : ' videos') + ' / month · ' + Calc.formatDuration(est.perVideoMinutes * 60) + ' each')
       : 'no monthly output set';
 
-    el.recName.textContent = plan.name;
-    el.recPrice.textContent = plan.monthly === 0 ? '$0' : Calc.formatUsd(plan.monthly);
+    el.recName.textContent = est.enterprise ? 'Enterprise' : plan.name;
+    el.recPrice.textContent = est.enterprise ? 'Custom' : (plan.monthly === 0 ? '$0' : Calc.formatUsd(plan.monthly));
     el.factChars.textContent = Calc.formatInt(est.monthlyChars);
     el.factCredits.textContent = Calc.formatInt(est.monthlyCredits);
-    el.factCostVideo.textContent = plan.monthly === 0 ? '$0' : Calc.formatUsd(est.costPerVideo);
+    el.factCostVideo.textContent = est.enterprise ? 'Custom' : (plan.monthly === 0 ? '$0' : Calc.formatUsd(est.costPerVideo));
     el.factCreditsVideo.textContent = Calc.formatInt(est.perVideoCredits);
-    el.factCost1k.textContent = plan.monthly === 0 ? '—' : Calc.formatUsd(est.usdPer1kChars);
-    el.factAnnual.textContent = plan.annual > 0 ? Calc.formatUsd(plan.annual / 12) + '/mo' : '—';
+    el.factCost1k.textContent = (plan.monthly === 0 || est.enterprise) ? '—' : Calc.formatUsd(est.usdPer1kChars);
+    el.factAnnual.textContent = (plan.annual > 0 && !est.enterprise) ? Calc.formatUsd(plan.annual / 12) + '/mo' : '—';
 
     var usedPct = plan.credits > 0 ? clamp((est.monthlyCredits / plan.credits) * 100, 0, 100) : 0;
     el.meterFill.style.width = usedPct.toFixed(1) + '%';
@@ -286,12 +317,16 @@
     el.recNote.className = 'rec-note' + (est.enterprise || est.monthlyCredits > plan.credits ? ' warn' : '');
     el.recNote.textContent = lines.concat(notes).join(' ');
 
-    // CTA
-    el.cta.href = AFFILIATE_URL;
-    el.ctaLabel.textContent = plan.monthly === 0 ? 'Try ElevenLabs free' : 'Get ' + plan.name + ' → try ElevenLabs';
-    el.ctaSide.textContent = plan.firstMonth
-      ? 'First month $' + plan.firstMonth + ' on ' + plan.name + ' · cancel anytime'
-      : (est.enterprise ? 'Free tier available · custom quote for your volume' : '10,000 free credits / month · no card required');
+    // CTA (link and disclosure come from the CTA object; only the wording follows the plan)
+    el.ctaLabel.textContent = 'Open ElevenLabs';
+    el.ctaSide.textContent = est.enterprise
+      ? 'Above Business: ask for an Enterprise quote'
+      : (plan.monthly === 0
+        ? 'Free plan: 10,000 credits a month'
+        : plan.name + ' fits this month' + (plan.firstMonth ? ' · $' + plan.firstMonth + ' first month, once' : ''));
+    announce(est.chars === 0 && form.lengthMode === 'script'
+      ? 'Waiting for a script.'
+      : 'Recommended plan: ' + el.recName.textContent + ', ' + el.recPrice.textContent + (est.enterprise ? '' : ' a month') + '.');
 
     // plan table
     renderTable(est, model);
@@ -345,7 +380,9 @@
 
   function syncPresets(wpm) {
     el.presets.forEach(function (btn) {
-      btn.classList.toggle('active', Number(btn.dataset.wpm) === Number(wpm));
+      var on = Number(btn.dataset.wpm) === Number(wpm);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
     });
   }
 
@@ -428,6 +465,7 @@
   });
   el.model.value = 'v4';
 
+  applyCta();
   restore();
   if (el.lenMode.value === 'custom') el.customMin.hidden = false;
   if (!el.script.value) el.script.value = SAMPLES.youtube;

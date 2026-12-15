@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ElevenLabs Cost Calculator &amp; Voiceover Script Pacer (2026)</title>
-<meta name="description" content="Free ElevenLabs cost calculator. Paste a voiceover script to get its read time, the credits it burns, and the cheapest ElevenLabs plan for your monthly video output. 2026 pricing.">
+<title>AI Voice Cost Calculator &amp; Voiceover Script Pacer (2026) | ScriptPacer</title>
+<meta name="description" content="Free voiceover script pacer and AI voice cost calculator. Paste a script to get its read time, the ElevenLabs credits it uses and the cheapest plan for your monthly video output. Prices checked 15 Dec 2026.">
 <link rel="canonical" href="https://moonjun-hyeok.github.io/scriptpacer/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b0e14">
@@ -13,15 +13,20 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ScriptPacer">
-<meta property="og:title" content="ElevenLabs Cost Calculator &amp; Voiceover Script Pacer">
-<meta property="og:description" content="Paste your script: get read time, credits, cost per video and the cheapest ElevenLabs plan. Free, no sign-up.">
+<meta property="og:title" content="AI Voice Cost Calculator &amp; Voiceover Script Pacer | ScriptPacer">
+<meta property="og:description" content="Paste your script: get read time, credits, cost per video and the cheapest plan. Free, no sign-up, runs in your browser.">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://moonjun-hyeok.github.io/scriptpacer/">
 <meta property="og:image" content="https://moonjun-hyeok.github.io/scriptpacer/og-image.png">
-<meta property="og:image:alt" content="ScriptPacer — voiceover timing and ElevenLabs cost calculator">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ScriptPacer: voiceover read time and AI voice cost calculator">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ElevenLabs Cost Calculator &amp; Voiceover Script Pacer">
-<meta name="twitter:description" content="Read time, credits, cost per video and the cheapest plan — calculated from your own script.">
+<meta name="twitter:title" content="AI Voice Cost Calculator &amp; Voiceover Script Pacer | ScriptPacer">
+<meta name="twitter:description" content="Read time, credits, cost per video and the cheapest plan, calculated from your own script.">
 <meta name="twitter:image" content="https://moonjun-hyeok.github.io/scriptpacer/og-image.png">
+<meta name="twitter:image:alt" content="ScriptPacer: voiceover read time and AI voice cost calculator">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cg fill='none' stroke='white' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M14 32h4'/%3E%3Cpath d='M24 22v20'/%3E%3Cpath d='M32 14v36'/%3E%3Cpath d='M40 24v16'/%3E%3Cpath d='M48 30v4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -32,16 +37,17 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "ScriptPacer — Voiceover Script Pacer & ElevenLabs Cost Calculator",
+      "name": "ScriptPacer: Voiceover Script Pacer & AI Voice Cost Calculator",
       "url": "https://moonjun-hyeok.github.io/scriptpacer/",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
       "description": "Estimate voiceover read time, ElevenLabs credits and the cheapest plan for your monthly video output from your own script.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "dateModified": "2026-12-15",
       "featureList": [
         "Character, word and read-time counting",
-        "ElevenLabs credit and cost estimation",
+        "Text-to-speech credit and cost estimation",
         "Plan recommendation by monthly output",
         "Pause and break tag helper"
       ]
@@ -51,7 +57,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How much does ElevenLabs cost per 1,000 characters?",
+          "name": "How much does AI text to speech cost per 1,000 characters?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "On ElevenAPI, text to speech is $0.08 per 1,000 characters on Eleven v4, Eleven v3 and Multilingual v2, and $0.04 per 1,000 characters on Eleven v4 Turbo, v3 Conversational, Flash and Turbo models. On a subscription you spend credits instead: the web app charges 1 credit per character, which works out to roughly $0.14–$0.20 per 1,000 characters on the paid plans."
@@ -94,7 +100,7 @@
           "name": "Do spaces and pause tags count as credits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Every character sent to the model is billed, including spaces, punctuation and tags such as a break tag. That is why the calculator's headline number includes spaces, and the count without spaces is shown only for writing purposes."
+            "text": "Yes. Every character sent to the model is billed, including spaces, punctuation and tags such as a break tag. That is why the calculator's headline number includes spaces. Tags are left out of the word count, and each break tag adds its pause (up to 3 seconds) to the read time."
           }
         },
         {
@@ -126,7 +132,7 @@
           "name": "How accurate is the read-time estimate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is arithmetic, not a promise: words ÷ pace. Voices differ — some read a script 10–15% faster than the nominal setting — and pauses add time that a raw character count does not capture. Use it to plan, then check the first generation against the estimate."
+            "text": "It is arithmetic, not a promise: words ÷ pace, plus the pauses written as break tags. Korean, Japanese and Chinese text is timed by characters (300 a minute) because it is not split into words by spaces. Voices differ, so use it to plan, then check the first generation against the estimate."
           }
         }
       ]
@@ -140,7 +146,7 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="ScriptPacer home">
+    <a class="brand" href="./" aria-label="ScriptPacer home">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
         <rect width="64" height="64" rx="14" fill="url(#g1)"></rect>
         <defs><linearGradient id="g1" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
@@ -155,6 +161,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#models">Models</a>
       <a href="#faq">FAQ</a>
+      <a class="nav-sister" href="https://moonjun-hyeok.github.io/avatarpacer/">Avatar video: AvatarPacer</a>
     </nav>
     <a class="btn btn-small btn-primary header-cta" href="#tool">Open calculator</a>
   </div>
@@ -164,8 +171,8 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <p class="eyebrow"><span class="dot"></span> Free tool · No sign-up · Runs in your browser</p>
-      <h1>Voiceover Script Pacer &amp; ElevenLabs Cost Calculator</h1>
-      <p class="lede">Paste a script to get its read time, the credits it will burn, and the cheapest ElevenLabs plan for your monthly video output — computed from your own words, not a guess.</p>
+      <h1>Voiceover Script Pacer &amp; AI Voice Cost Calculator</h1>
+      <p class="lede">Paste a script to get its read time, the ElevenLabs credits it will use and the cheapest plan for your monthly video output, computed from your own words.</p>
       <ul class="trust">
         <li>Character &amp; word counts, read time at your pace</li>
         <li>Credits for the web app or the API, per model</li>
@@ -176,7 +183,8 @@
 
   <section class="tool-wrap" id="tool" aria-labelledby="tool-title">
     <div class="wrap">
-      <h2 id="tool-title" class="sr-only">ElevenLabs cost calculator</h2>
+      <h2 id="tool-title" class="sr-only">Voice cost calculator</h2>
+      <p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
 
       <noscript>
         <p class="noscript">This calculator needs JavaScript — it runs entirely in your browser and nothing is uploaded. The pricing tables and guides below still work without it.</p>
@@ -199,7 +207,7 @@
           <textarea id="script" rows="12" spellcheck="true" placeholder="Paste your voiceover script here…&#10;&#10;Tip: keep one sentence per line — it makes pacing and pause placement easier to judge."></textarea>
 
           <div class="editor-foot">
-            <div class="counts" aria-live="polite">
+            <div class="counts">
               <span><strong id="badge-chars">0</strong> characters</span>
               <span class="muted">(<span id="badge-chars-nospace">0</span> without spaces)</span>
               <span class="sep" aria-hidden="true">·</span>
@@ -247,9 +255,9 @@
             <label for="wpm">Speaking pace — <output id="wpm-out" for="wpm">150</output> words/min</label>
             <input type="range" id="wpm" min="100" max="200" step="5" value="150">
             <div class="presets" role="group" aria-label="Pace presets">
-              <button type="button" data-wpm="120">Slow · 120</button>
-              <button type="button" data-wpm="150" class="active">Normal · 150</button>
-              <button type="button" data-wpm="180">Fast · 180</button>
+              <button type="button" data-wpm="120" aria-pressed="false">Slow · 120</button>
+              <button type="button" data-wpm="150" class="active" aria-pressed="true">Normal · 150</button>
+              <button type="button" data-wpm="180" aria-pressed="false">Fast · 180</button>
             </div>
           </div>
 
@@ -282,7 +290,7 @@
           <div class="stat">
             <span class="stat-label">Words</span>
             <strong class="stat-value" id="stat-words">0</strong>
-            <span class="stat-sub">whitespace-separated</span>
+            <span class="stat-sub">tags not counted</span>
           </div>
           <div class="stat">
             <span class="stat-label">Read time</span>
@@ -296,6 +304,8 @@
           </div>
         </div>
 
+        <p class="hint cjk-note" id="cjk-note" hidden></p>
+
         <div class="card rec-card" id="rec-card">
           <div class="rec-top">
             <div>
@@ -303,8 +313,8 @@
               <p class="rec-plan"><span id="rec-name">Free</span> <span class="rec-price"><span id="rec-price">$0</span><span class="per">/mo</span></span></p>
               <p class="rec-line" id="rec-line">—</p>
             </div>
-            <div class="rec-meter" aria-hidden="true">
-              <div class="meter-track"><div class="meter-fill" id="meter-fill" style="width:0%"></div></div>
+            <div class="rec-meter">
+              <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="meter-fill" style="width:0%"></div></div>
               <span class="meter-caption" id="meter-caption">0% of credits used</span>
             </div>
           </div>
@@ -321,23 +331,25 @@
           <p class="rec-note" id="rec-note"></p>
 
           <div class="cta-row">
-            <a class="btn btn-primary btn-cta" id="affiliate-cta" href="https://try.elevenlabs.io/35iqrg26cdrz" rel="sponsored nofollow noopener" target="_blank">
-              <span id="cta-label">Try ElevenLabs free</span>
-              <span class="cta-arrow" aria-hidden="true">→</span>
+            <!-- Link, rel, badge and disclosure are set by the CTA object at the top of app.js. Edit there, not here. -->
+            <span class="cta-badge" id="cta-badge">Not an affiliate link</span>
+            <a class="btn btn-primary btn-cta" id="affiliate-cta" href="https://elevenlabs.io/" rel="noopener" target="_blank">
+              <span id="cta-label">Open ElevenLabs</span>
+              <span class="sr-only">(opens in a new tab)</span>
             </a>
-            <span class="cta-side" id="cta-side">10,000 free credits / month · no card</span>
+            <span class="cta-side" id="cta-side">Free plan: 10,000 credits a month</span>
           </div>
-          <p class="disclosure">Affiliate disclosure: ScriptPacer is an independent tool. If you subscribe through this link we may earn a commission at no extra cost to you. It does not change the numbers above.</p>
+          <p class="disclosure" id="cta-disclosure">This button goes to the official ElevenLabs site. It is not an affiliate link and ScriptPacer earns nothing from it. ScriptPacer is independent and not endorsed by ElevenLabs.</p>
         </div>
 
         <div class="card table-card">
           <div class="table-head">
             <h3>Plan comparison for your volume</h3>
-            <p class="hint">Monthly prices in USD, before tax, verified 13 Dec 2026.</p>
+            <p class="hint">Monthly prices in USD, before tax, checked 15 Dec 2026.</p>
           </div>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="plan-table-cap">
             <table class="plan-table" id="plan-table">
-              <caption class="sr-only">ElevenLabs plans compared against your monthly credit need</caption>
+              <caption class="sr-only" id="plan-table-cap">Voice plans compared against your monthly credit need</caption>
               <thead>
                 <tr>
                   <th scope="col">Plan</th>
@@ -382,9 +394,9 @@
 
   <section class="section section-alt" id="pricing">
     <div class="wrap">
-      <h2>ElevenLabs pricing at a glance (2026)</h2>
-      <p class="section-lede">ElevenCreative subscription tiers, monthly billing in USD before tax, as published on elevenlabs.io/pricing. Annual billing gives two months free.</p>
-      <div class="table-scroll card">
+      <h2 id="pricing-title">Voice plan pricing at a glance (2026)</h2>
+      <p class="section-lede">ElevenLabs subscription tiers, monthly billing in USD before tax, as published on <a href="https://elevenlabs.io/pricing" rel="noopener" target="_blank">elevenlabs.io/pricing<span class="sr-only"> (opens in a new tab)</span></a> and checked 15 Dec 2026. Annual billing gives two months free.</p>
+      <div class="table-scroll card" tabindex="0" role="region" aria-labelledby="pricing-title">
         <table class="plan-table static">
           <thead>
             <tr>
@@ -413,9 +425,9 @@
 
   <section class="section" id="models">
     <div class="wrap">
-      <h2>Credits per character by model</h2>
+      <h2 id="models-title">Credits per character by model</h2>
       <p class="section-lede">The same script can cost half as much on a Turbo or Flash model through the API. In the web app, every model is 1 credit per character.</p>
-      <div class="table-scroll card">
+      <div class="table-scroll card" tabindex="0" role="region" aria-labelledby="models-title">
         <table class="plan-table static">
           <thead>
             <tr>
@@ -437,7 +449,7 @@
           </tbody>
         </table>
       </div>
-      <p class="footnote">Source: elevenlabs.io/pricing and elevenlabs.io/pricing/api, checked 13 December 2026. Maximum request sizes are per generation through the API; the web app caps a single generation at 10,000 characters on Eleven v4 and 5,000 on other models.</p>
+      <p class="footnote">Source: elevenlabs.io/pricing and elevenlabs.io/pricing/api. Plan prices re-checked 15 December 2026; model rates and request sizes as checked 13 December 2026. Maximum request sizes are per generation through the API; the web app caps a single generation at 10,000 characters on Eleven v4 and 5,000 on other models.</p>
     </div>
   </section>
 
@@ -472,7 +484,7 @@
       <h2>Frequently asked questions</h2>
 
       <details>
-        <summary>How much does ElevenLabs cost per 1,000 characters?</summary>
+        <summary>How much does AI text to speech cost per 1,000 characters?</summary>
         <p>On ElevenAPI, text to speech is <strong>$0.08 per 1,000 characters</strong> on Eleven v4, Eleven v3 and Multilingual v2, and <strong>$0.04 per 1,000 characters</strong> on Eleven v4 Turbo, v3 Conversational, Flash and Turbo models. On a subscription you spend credits instead: the web app charges 1 credit per character, which works out to roughly <strong>$0.14–$0.20 per 1,000 characters</strong> on the paid plans.</p>
       </details>
 
@@ -498,7 +510,7 @@
 
       <details>
         <summary>Do spaces and pause tags count as credits?</summary>
-        <p>Yes. Every character sent to the model is billed, including spaces, punctuation and tags such as a break tag. That is why the calculator's headline number includes spaces, and the count without spaces is shown only for writing purposes.</p>
+        <p>Yes. Every character sent to the model is billed, including spaces, punctuation and tags such as a break tag. That is why the calculator's headline number includes spaces. Tags are left out of the word count, and each break tag adds its pause (up to 3 seconds) to the read time.</p>
       </details>
 
       <details>
@@ -518,8 +530,15 @@
 
       <details>
         <summary>How accurate is the read-time estimate?</summary>
-        <p>It is arithmetic, not a promise: words ÷ pace. Voices differ — some read a script 10–15% faster than the nominal setting — and pauses add time that a raw character count does not capture. Use it to plan, then check the first generation against the estimate.</p>
+        <p>It is arithmetic, not a promise: words ÷ pace, plus the pauses written as break tags. Korean, Japanese and Chinese text is timed by characters (300 a minute) because it is not split into words by spaces. Voices differ, so use it to plan, then check the first generation against the estimate.</p>
       </details>
+    </div>
+  </section>
+
+  <section class="section pair" id="pair">
+    <div class="wrap">
+      <h2>Making an avatar video too?</h2>
+      <p>If the voiceover goes on an AI avatar, <a href="https://moonjun-hyeok.github.io/avatarpacer/">AvatarPacer</a> turns the same script length into avatar video minutes and credits, so you can budget both tools for the month.</p>
     </div>
   </section>
 
@@ -534,27 +553,15 @@
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div>
-      <a class="brand brand-footer" href="/">
-        <span class="brand-name">ScriptPacer</span>
-      </a>
-      <p class="footer-note">Independent voiceover timing and text-to-speech cost tools. Not operated by ElevenLabs.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#tool">Calculator</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#models">Models</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://elevenlabs.io/pricing" rel="noopener" target="_blank">ElevenLabs pricing ↗</a>
-    </div>
-  </div>
-  <div class="wrap footer-legal">
-    <p>Prices and credit rules were checked against elevenlabs.io on 13 December 2026 and can change. Some links to ElevenLabs are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you. ElevenLabs is a trademark of Eleven Labs Inc.</p>
-    <p>© 2026 ScriptPacer</p>
+<!-- PACER-FOOTER:START (identical on AvatarPacer and ScriptPacer — edit both together) -->
+<footer class="site-footer pacer-footer">
+  <div class="wrap">
+    <p class="pf-tools"><strong>Free Pacer tools:</strong> <a href="https://moonjun-hyeok.github.io/avatarpacer/">AvatarPacer</a>, AI avatar video credits · <a href="https://moonjun-hyeok.github.io/scriptpacer/">ScriptPacer</a>, voiceover time and AI voice cost</p>
+    <p class="pf-disclosure"><strong>Affiliate disclosure.</strong> These calculators are free and independent. They are not made, endorsed or sponsored by any company whose products they estimate. A button marked “Affiliate link” may earn us a commission if you subscribe through it, at no extra cost to you. A button marked “Not an affiliate link” earns us nothing. Commissions never change the numbers. Product names are trademarks of their owners. Estimates only: check the official pricing page before you buy.</p>
+    <p class="pf-legal">© 2026 AvatarPacer · ScriptPacer</p>
   </div>
 </footer>
+<!-- PACER-FOOTER:END -->
 
 <script src="calc.js"></script>
 <script src="app.js"></script>
